@@ -1,0 +1,58 @@
+{
+  "name": "elasticsearch-logs-mcp",
+  "version": "1.0.0",
+  "description": "Strictly read-only MCP server for searching and aggregating application logs in Elasticsearch with allowlisted targets, bounded UTC windows, and automatic secret redaction.",
+  "author": "Ahmed Khaled Atyia",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "elasticsearch-logs-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/index.js', 0o755)\"",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmed-khiter/elasticsearch-logs-mcp.git"
+  },
+  "homepage": "https://github.com/ahmed-khiter/elasticsearch-logs-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/ahmed-khiter/elasticsearch-logs-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "elasticsearch",
+    "logs",
+    "observability",
+    "search",
+    "read-only",
+    "kibana"
+  ]
+}
